@@ -1,0 +1,15 @@
+{
+  "name": "AUD言語化ドリル",
+  "short_name": "言語化ドリル",
+  "description": "USCPA AUD対策 判断根拠・定義を自分の言葉で説明する練習用フラッシュカード",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141820",
+  "theme_color": "#2C4A7C",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
