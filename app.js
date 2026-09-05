@@ -87,7 +87,7 @@
       started: all.filter(q => progress[q.id]).length,
       mastered: all.filter(q => progress[q.id] && progress[q.id].stability >= MASTERED_STABILITY_DAYS).length,
       due: all.filter(q => progress[q.id] && isDue(q.id)).length,
-      weak: all.filter(q => progress[q.id] && progress[q.id].lastGrade === 1).length,
+      weak: all.filter(q => progress[q.id] && (progress[q.id].lastGrade === 1 || progress[q.id].lastGrade === 2)).length,
     };
   }
 
@@ -208,11 +208,11 @@
     return filteredQuestions().filter(q => !progress[q.id]).length;
   }
 
-  // 直近の評価が「わからなかった」(Again)だった問題を「苦手」として抽出する
+  // 直近の評価が「わからなかった」(Again)または「あやふや」(Hard)だった問題を「苦手」として抽出する
   function weakQuestions(){
     return filteredQuestions().filter(q => {
       const r = recordFor(q.id);
-      return r && r.lastGrade === 1;
+      return r && (r.lastGrade === 1 || r.lastGrade === 2);
     });
   }
 
